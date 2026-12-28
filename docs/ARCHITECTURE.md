@@ -77,3 +77,9 @@ The Android API 37 emulator built and launched a test-signed Release APK. A sepa
 ### Web first-paint correction — 2026-12-13
 
 Web theme colors are now CSS custom properties selected by `prefers-color-scheme` in the initial stylesheet, rather than waiting for React hydration. A shared token provider keeps components consistent; native apps still use their system color scheme. Next's server-inserted HTML includes the React Native Web style sheet so the initial markup has its layout rules. The production first-paint integration check verifies that the server HTML contains the rendered classes' rules, token references, and a linked stylesheet containing both palettes. It does not measure a paint timeline or replace a visual browser/accessibility test. The current registry is validated for this static spike route; streaming/suspense and additional pages need separate checks before expanding it.
+
+## Training entry (T01)
+
+The Expo entry registers Training with two typed screen states, Routines and New routine. Android Back returns to the list and delegates to Android at the root. The app uses an iOS safe-area container and Android window insets at the activity root. Keep the native launch backgrounds and shared training palette dark in both appearance modes. Use the system typeface until brand fonts are cleared.
+
+The training shell reuses the shared theme provider, card and button. Screens own their heading hierarchy and use scrolling and wrapping to accommodate larger text. The spike remains available through apps/mobile/validation/spike.ts for validation builds. The product shell performs no database reads or writes in T01. See the [task queue](../tasks/README.md) for persistence and builder work.

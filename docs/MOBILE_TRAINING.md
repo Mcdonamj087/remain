@@ -31,7 +31,7 @@ Use between-exercise rest only between consecutive members of the same round. Us
 
 ## Developer queue
 
-All tasks start open. IDs are local tracking keys. Each row describes a separately reviewable change. QA references point to the test plan below. Begin T01 and T02 together, then prove T03–07 on device before extending the player. Start content review immediately.
+Work one task at a time. Use the [task index](../tasks/README.md) for status, implementation evidence and manual QA. This table summarizes dependencies and acceptance scenarios.
 
 | ID | Depends on | Deliverable and acceptance | QA |
 | --- | --- | --- | --- |

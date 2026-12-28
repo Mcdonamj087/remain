@@ -4,6 +4,15 @@ import { Platform, Pressable, Text, View, useColorScheme } from "react-native"
 import styled from "@emotion/native"
 
 const palettes = {
+  training: {
+    surface: "#000000",
+    card: "#171719",
+    text: "#F6F4EF",
+    muted: "#B9B7BC",
+    border: "#171719",
+    accent: "#A579FF",
+    onAccent: "#1A0B36"
+  },
   light: {
     surface: "#f8f6ef",
     card: "#ffffff",
@@ -30,10 +39,19 @@ const webTokens = Object.fromEntries(
 
 const TokensContext = createContext(palettes.light)
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+export function ThemeProvider({
+  children,
+  theme
+}: {
+  children: ReactNode
+  theme?: "training"
+}) {
   const scheme = useColorScheme()
-  const tokens =
-    Platform.OS === "web" ? webTokens : palettes[scheme === "dark" ? "dark" : "light"]
+  const tokens = theme
+    ? palettes[theme]
+    : Platform.OS === "web"
+      ? webTokens
+      : palettes[scheme === "dark" ? "dark" : "light"]
   return <TokensContext.Provider value={tokens}>{children}</TokensContext.Provider>
 }
 

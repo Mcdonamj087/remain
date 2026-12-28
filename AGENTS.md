@@ -29,3 +29,11 @@ Before adding a dependency, record purpose, license, cost tier, platform support
 - Use pinned, reproducible dependencies and review relevant security advisories and licenses when adding or updating packages. Investigate and remediate material findings; document exposure, mitigations, and unresolved risks rather than treating an audit count alone as a verdict.
 - Keep health-related data local by default; validate data handling, storage, export, and recovery before beta. Do not add network services or broaden access without the existing scope approvals.
 - Run appropriate security checks for each change and do not call a release ready while material unresolved security issues remain.
+
+## Developer and QA workflow
+
+- Read [the task index](tasks/README.md) and the selected task before edits. Work one task at a time in dependency order. Finish the current QA handoff before starting another task. The user owns Git staging, commits and pushes. Leave their index and unrelated changes alone.
+- Keep plans, status, evidence and checklists in Markdown. Create one file per task under tasks/<platform>/<view-or-aspect>/. Use a stable ID and link the file from the index. The task's Status field is authoritative. Set In progress before implementation. Record blockers and missing evidence explicitly.
+- Implement the scoped acceptance criteria, run automated and security checks, and prepare a runnable local build. Document exact beginner-friendly commands, device, starting screen, test data, expected results, recovery steps and limitations. Keep developer evidence separate from the user's unchecked QA boxes. Never claim a manual check the user has not reported.
+- Set Ready for QA when implementation and developer checks pass. Record user defects against the same task, reopen and retest. Mark Done only after the user confirms QA or explicitly accepts documented exceptions. Stop at the handoff. Git history is not a task tracker.
+- Follow [mobile Training decisions](docs/MOBILE_TRAINING.md). Use Night Relay semantic colors and native 16/24/32 icon sizes with surrounding padding. Support both kg and lb, preserve active workouts, derive estimates from local history and respect unequal set counts. Keep the spike isolated from the product entry point.
