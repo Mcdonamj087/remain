@@ -24,9 +24,9 @@ The background can extend behind both areas. Check that headings and controls st
 ## Configure signing
 
 1. In Xcode, open **Settings → Accounts** and add your Apple Account if necessary.
-2. In the left project navigator, click the blue **RemainSpike** project. Under **Targets**, choose **RemainSpike → Signing & Capabilities → All**.
-3. Enable **Automatically manage signing**. Select your **Personal Team** for local testing.
-4. If Xcode cannot register the bundle identifier, choose a unique personal test ID such as `com.yourname.remain.t01`. Keep the same team and identifier for subsequent installs so you can test upgrades against existing local data. Changing the identifier creates a separate app installation. [Apple device setup](https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices)
+2. This Mac already has a local signing file. On another Mac, create `apps/mobile/ios/Signing.local.xcconfig` in your editor with one line, `DEVELOPMENT_TEAM = YOUR_TEAM_ID`. Substitute your own ten-character Apple team identifier. Keep the file local. Never put certificates, passwords or private keys in it.
+3. Open the workspace. Xcode reads the optional local file through the shared Signing.xcconfig for both Debug and Release. Leave the target team selector alone during routine builds. Selecting a team there can write a higher-priority override into the tracked project.
+4. For first-time setup, if Xcode needs to create a profile, use **RemainSpike → Targets → RemainSpike → Signing & Capabilities** with automatic signing. If necessary, select your team once, copy its ID from the added DEVELOPMENT_TEAM line into the local file, then remove the explicit target values as described below. Keep the same bundle identifier for upgrades. [Apple configuration files](https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project)
 
 ## Install a standalone Release build
 
@@ -37,12 +37,16 @@ The background can extend behind both areas. Check that headings and controls st
 5. Once the app opens, press **⌘.** in Xcode to stop it. Disconnect the cable and launch **Remain Spike** from the Home Screen.
 6. Restore the previous Run configuration for normal development. This does not change the installed build. Before committing, review Xcode changes in `project.pbxproj` and `RemainSpike.xcscheme` for personal signing settings and temporary scheme changes.
 
-## Clean up local signing changes before committing
+## Verify local signing
 
-1. Save and close the Xcode workspace. In VS Code open Source Control, then select each changed file to review its diff.
-2. In `project.pbxproj`, discard only the added `DEVELOPMENT_TEAM` lines under Debug and Release. In the shared `RemainSpike.xcscheme`, restore the Run action to Debug. Leave the Archive action on Release. Use **Discard Selected Ranges** on the highlighted lines, or edit those lines directly.
-3. From the repository root, run `git diff HEAD -- apps/mobile/ios/RemainSpike.xcodeproj`. Review both staged and unstaged edits for personal signing values. If these files were already staged, update the staged copies before committing.
-4. For the next physical build, select your team again and follow the Release steps above. Your Apple Account stays signed in and the installed build keeps its existing signature.
+Run these from the repository root.
+
+```sh
+git check-ignore -v apps/mobile/ios/Signing.local.xcconfig
+pnpm --filter @remain/mobile test
+```
+
+The first command should show the ignore rule. The signing test checks shared files without displaying the ID. If it fails, close the workspace and remove only the explicit personal DEVELOPMENT_TEAM or DevelopmentTeam assignments from the shared files. Retain the Signing.xcconfig references. Reopen the workspace and build again. Avoid staging the local override even if using force-add. Changing the shared Run scheme to Release is a separate change.
 
 ## Trust your developer account
 
@@ -55,6 +59,20 @@ The background can extend behind both areas. Check that headings and controls st
 Developer Mode allows locally built apps to run. Certificate trust verifies the signing identity. Apple also documents the restart prompt for manually installed enterprise apps. [Apple trust guidance](https://support.apple.com/en-us/118254)
 
 ## Repeat testing and troubleshooting
+
+### Remain Spike opens with errors after pressing ⌘R
+
+The shared Xcode scheme defaults to **Debug**. Pressing ⌘R in Debug replaces the standalone app on the phone with a build that needs a reachable Metro server. If you see a missing bundle or development server error, choose **Product → Scheme → Edit Scheme… → Run → Info → Release** and press **⌘R** again. After the app opens, stop Xcode with **⌘.** and reopen Remain Spike from the Home Screen. Switching the scheme back to Debug only affects the next run.
+
+If errors persist, capture the first error message and the action that triggered it. Leave the app installed to preserve its data.
+
+### Expo Go says the project is incompatible
+
+Remain currently uses Expo SDK 54. Expo Go for SDK 58 cannot run this project. On a physical iPhone, open **Remain Spike** from the Home Screen. If it is missing, expired or needs updated code, follow [Install a standalone Release build](#install-a-standalone-release-build). The installed build contains the code from its last Xcode build. Scanning a Metro QR code in Expo Go opens a different runtime. [Expo SDK compatibility](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/)
+
+If Metro reports a missing `assets/images` directory, capture the exact requested asset URL if it happens again. The current app configuration and iOS bundle have no reference to this path. Creating an empty directory cannot resolve an SDK mismatch.
+
+### Testing without Metro
 
 Metro is the development server that can deliver the app’s JavaScript from your Mac to your phone during development. The Release build includes that code on the phone. For the offline test, leave your Mac disconnected and use the app on your phone.
 

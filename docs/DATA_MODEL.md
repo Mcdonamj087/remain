@@ -37,3 +37,7 @@ The experimental local-only database currently has a single `routines` table wit
 The spike migration now rejects databases with a `user_version` newer than it understands and fails rather than continuing if the version cannot be read. Migration tests cover an unversioned pre-existing table, repeat execution, failure rollback, and newer-version rejection using Node SQLite. They do not yet test upgrading a real earlier version on a native device.
 
 Android emulator validation used a separate test database: a seeded unversioned table survived the version-1 migration, and a saved record survived a process restart while the Release APK had no Internet permission. Android automatic backup is disabled for the spike; this does not provide export, recovery, or a complete privacy posture.
+
+## Training catalog v1 (T02)
+
+The [catalog contract](../packages/domain/catalog.ts) distinguishes a permanent movement UUID from its editable name and search aliases. Equipment options are alternatives. A catalog revision covers the entire starter set. Empty media keys, null guidance and null review indicate internal drafts. Review applies to the exact content revision and must be cleared when guidance changes. Record provenance separately for each media key. Personal targets, units and completed sets belong to routine entries and session logs. T02 introduces no database migration.
