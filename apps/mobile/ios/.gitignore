@@ -28,3 +28,6 @@ project.xcworkspace
 
 # CocoaPods
 /Pods/
+
+# Machine-specific Xcode signing settings
+/Signing.local.xcconfig

@@ -1,0 +1,2 @@
+// Optional per-developer settings for physical devices. See docs/IPHONE_TESTING.md.
+#include? "Signing.local.xcconfig"

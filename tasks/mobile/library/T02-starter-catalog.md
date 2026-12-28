@@ -71,3 +71,13 @@ Use short, demonstration-only footage without spoken instruction. No Blender or 
 The OPEX goblet squat uses a kettlebell. Keep the dumbbell variation distinct. The loaded reverse lunge still needs a separate candidate. Online video cannot satisfy the offline fallback requirement.
 
 - [x] User accepted T02. All five domain tests and the internal catalog check passed on retest. The release check correctly blocked all four draft records.
+
+## PR summary
+
+### feat(domain): add a versioned offline exercise catalog and validation checks
+
+Adds four starter exercises with stable IDs, search aliases, equipment options and muscle groups. Documents source research and four video candidates for prototype review.
+
+**Verification** — All five domain tests and the internal catalog check passed. Both mobile validation bundles included all four records offline. The release check correctly rejected all four drafts. User QA passed.
+
+**Scope** — The catalog is bundled for internal validation. Storage, the exercise picker and video playback are scheduled separately. Exercise guidance and media still require review before publication.

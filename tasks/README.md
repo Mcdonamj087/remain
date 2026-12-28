@@ -8,6 +8,8 @@ In VS Code open the Markdown file as text. Change each passing `- [ ]` to `- [x]
 
 ## Mobile · Training
 
+- [iOS · Local signing](mobile/tooling/local-signing.md) — development setup
+
 [Physical iPhone setup and troubleshooting](../docs/IPHONE_TESTING.md)
 
 - [T01 · Mobile shell](mobile/foundation/T01-mobile-shell.md) — foundation

@@ -32,6 +32,8 @@ Before adding a dependency, record purpose, license, cost tier, platform support
 
 ## Developer and QA workflow
 
+- Always include a copy-ready Markdown PR title and summary in the response at each task handoff and completion. Save the same summary in the task file and refresh it after fixes or QA. Cover the changes, verification results, and remaining limitations.
+
 - Read [the task index](tasks/README.md) and the selected task before edits. Work one task at a time in dependency order. Finish the current QA handoff before starting another task. The user owns Git staging, commits and pushes. Leave their index and unrelated changes alone.
 - Keep plans, status, evidence and checklists in Markdown. Create one file per task under tasks/<platform>/<view-or-aspect>/. Use a stable ID and link the file from the index. The task's Status field is authoritative. Set In progress before implementation. Record blockers and missing evidence explicitly.
 - Implement the scoped acceptance criteria, run automated and security checks, and prepare a runnable local build. Document exact beginner-friendly commands, device, starting screen, test data, expected results, recovery steps and limitations. Keep developer evidence separate from the user's unchecked QA boxes. Never claim a manual check the user has not reported.
