@@ -1,0 +1,64 @@
+# Testing Remain on a physical iPhone
+
+Use this guide to install **Remain Spike** from your Mac and test it away from the development server. If the app is already installed and shows **Untrusted Developer**, jump to [Trust your developer account](#trust-your-developer-account).
+
+## Screen areas to check
+
+- **Dynamic Island** — The black pill-shaped area at the top center of the iPhone 15 Pro screen. It can expand to show activities such as a running timer.
+- **Home indicator** — The thin horizontal bar at the bottom center where you swipe up to go Home. It may fade from view.
+
+The background can extend behind both areas. Check that headings and controls stay clear of the top cutout and that you can tap the lowest button without triggering the Home gesture.
+
+## Connect the phone
+
+1. Unlock the iPhone, connect it to your Mac with a data cable and accept **Trust This Computer** if prompted on your own Mac.
+2. In Terminal, from the repository root, open the Xcode workspace.
+
+   ```sh
+   open apps/mobile/ios/RemainSpike.xcworkspace
+   ```
+
+3. In the Xcode toolbar, select the **RemainSpike** scheme and your physical iPhone as the run destination. If it is missing, check **Window → Devices and Simulators** and wait for pairing to finish.
+4. If Xcode requests Developer Mode, open **Settings → Privacy & Security → Developer Mode** on the phone. Enable it, restart and confirm when prompted. This setting may appear only after pairing. [Apple Developer Mode guide](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device/)
+
+## Configure signing
+
+1. In Xcode, open **Settings → Accounts** and add your Apple Account if necessary.
+2. In the left project navigator, click the blue **RemainSpike** project. Under **Targets**, choose **RemainSpike → Signing & Capabilities → All**.
+3. Enable **Automatically manage signing**. Select your **Personal Team** for local testing.
+4. If Xcode cannot register the bundle identifier, choose a unique personal test ID such as `com.yourname.remain.t01`. Keep the same team and identifier for subsequent installs so you can test upgrades against existing local data. Changing the identifier creates a separate app installation. [Apple device setup](https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices)
+
+## Install a standalone Release build
+
+1. Click the Xcode window. **Product** is in the macOS menu bar at the very top of the display, between **Editor** and **Debug**.
+2. Select **Product → Scheme → Edit Scheme…** or press **Command + Shift + comma**.
+3. Select **Run** in the sidebar, then **Info**. Note the current **Build Configuration**, choose **Release**, and click **Close**. Keep your physical phone selected.
+4. With the phone unlocked, press **⌘R** to build, sign, install and launch. Follow any recognized signing prompts. If the phone blocks launch, complete the trust steps below and press **⌘R** again.
+5. Once the app opens, press **⌘.** in Xcode to stop it. Disconnect the cable and launch **Remain Spike** from the Home Screen.
+6. Restore the previous Run configuration for normal development. This does not change the installed build. Before committing, review Xcode changes in `project.pbxproj` and `RemainSpike.xcscheme` for personal signing settings and temporary scheme changes.
+
+## Clean up local signing changes before committing
+
+1. Save and close the Xcode workspace. In VS Code open Source Control, then select each changed file to review its diff.
+2. In `project.pbxproj`, discard only the added `DEVELOPMENT_TEAM` lines under Debug and Release. In the shared `RemainSpike.xcscheme`, restore the Run action to Debug. Leave the Archive action on Release. Use **Discard Selected Ranges** on the highlighted lines, or edit those lines directly.
+3. From the repository root, run `git diff HEAD -- apps/mobile/ios/RemainSpike.xcodeproj`. Review both staged and unstaged edits for personal signing values. If these files were already staged, update the staged copies before committing.
+4. For the next physical build, select your team again and follow the Release steps above. Your Apple Account stays signed in and the installed build keeps its existing signature.
+
+## Trust your developer account
+
+1. Keep the iPhone online for verification. Dismiss the **Untrusted Developer** alert.
+2. On the phone, open **Settings → General → VPN & Device Management**.
+3. Under **Developer App**, select the identity that matches the Apple Account you used in Xcode. If you cannot identify it, check the signing team in Xcode before proceeding.
+4. Tap **Trust** for your own identity and confirm. If iOS offers **Allow & Restart**, follow the prompts and complete verification after restarting.
+5. Reopen **Remain Spike**. If the developer entry is missing, verify that Xcode installed the app on the physical phone and that signing succeeded. If verification fails, reconnect to the internet and retry.
+
+Developer Mode allows locally built apps to run. Certificate trust verifies the signing identity. Apple also documents the restart prompt for manually installed enterprise apps. [Apple trust guidance](https://support.apple.com/en-us/118254)
+
+## Repeat testing and troubleshooting
+
+Metro is the development server that can deliver the app’s JavaScript from your Mac to your phone during development. The Release build includes that code on the phone. For the offline test, leave your Mac disconnected and use the app on your phone.
+
+- **Offline check** — After the first successful launch, swipe up from the bottom, pause and swipe the app card away. Disconnect your iPhone from the Mac. Enable Airplane Mode, turn off Wi-Fi and reopen **Remain Spike**. Tap **New routine**, then **Back to routines**. Confirm the list returns without a connection error or a prompt to connect to your Mac. Restore your previous network settings.
+- **Development server prompt** — Check **Run → Info → Build Configuration** and reinstall the Release build on the phone.
+- **App stops opening after a week** — Free Personal Team provisioning profiles expire after seven days. Reconnect the phone and run the Release build again with the same team and bundle identifier. Keep the existing app installed to preserve local records. [Apple account limits](https://developer.apple.com/help/account/basics/about-your-developer-account/)
+- **Record results** — Find the current checklist in the [task index](../tasks/README.md). Record the device, iOS version, build, steps and observed behavior. Use synthetic test records and redact account details from screenshots.

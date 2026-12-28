@@ -16,6 +16,7 @@
       ]
     },
     "plugins": ["expo-sqlite"],
-    "userInterfaceStyle": "automatic"
+    "backgroundColor": "#000000",
+    "userInterfaceStyle": "dark"
   }
 }

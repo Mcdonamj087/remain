@@ -22,7 +22,7 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = RemainSpike/Info.plist; sourceTree = "<group>"; };
 		34D72AE56E8D6D37B0028B68 /* libPods-RemainSpike.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RemainSpike.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7028A0384A6AF186108DF5AA /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-RemainSpike/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		95A4E09183838EE9C218FEE7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = RemainSpike/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		95A4E09183838EE9C218FEE7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = RemainSpike/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = RemainSpike/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		E9CDEE223CFB0469C607AF04 /* Pods-RemainSpike.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RemainSpike.debug.xcconfig"; path = "Target Support Files/Pods-RemainSpike/Pods-RemainSpike.debug.xcconfig"; sourceTree = "<group>"; };
@@ -64,7 +64,6 @@
 				E9CDEE223CFB0469C607AF04 /* Pods-RemainSpike.debug.xcconfig */,
 				F0BF6B38BC5F0DCA3ABDB68C /* Pods-RemainSpike.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
