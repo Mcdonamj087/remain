@@ -1,0 +1,51 @@
+'use client'
+import React, { useState } from 'react'
+import { View } from 'react-native'
+import { Button, Card, Label, ThemeProvider, useTokens } from '@remain/ui'
+export default function Home() {
+  return (
+    <ThemeProvider>
+      <HomeContent />
+    </ThemeProvider>
+  )
+}
+function HomeContent() {
+  const t = useTokens()
+  const [page, setPage] = useState('today')
+  return (
+    <View style={{ minHeight: '100vh', backgroundColor: t.surface, padding: 24 }}>
+      <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: 18 }}>
+        <Label heading>Remain</Label>
+        <Label muted>A life in progress.</Label>
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <Button title="Today" onPress={() => setPage('today')} />
+          <Button title="Motion study" onPress={() => setPage('motion')} />
+        </View>
+        {page === 'today' ? (
+          <Card>
+            <Label heading>What fits today?</Label>
+            <Label muted>A small action is available whenever you return.</Label>
+            <Label>Routines saved on a mobile device stay on that device.</Label>
+          </Card>
+        ) : (
+          <Card>
+            <Label heading>Motion study</Label>
+            <Label>
+              Still shape shown. This abstract prototype is not an exercise
+              demonstration.
+            </Label>
+            <View
+              accessibilityLabel="A still circle"
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                backgroundColor: t.accent
+              }}
+            />
+          </Card>
+        )}
+      </View>
+    </View>
+  )
+}

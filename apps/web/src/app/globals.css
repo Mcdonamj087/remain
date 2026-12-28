@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light dark;
+  --remain-surface: #f8f6ef;
+  --remain-card: #ffffff;
+  --remain-text: #263a32;
+  --remain-muted: #54665d;
+  --remain-border: #d5ded4;
+  --remain-accent: #365e4a;
+  --remain-onAccent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --remain-surface: #18231e;
+    --remain-card: #25332b;
+    --remain-text: #f1f4ed;
+    --remain-muted: #c2d0c4;
+    --remain-border: #526559;
+    --remain-accent: #b3d6b9;
+    --remain-onAccent: #18231e;
+  }
+}
+html,
+body {
+  background-color: var(--remain-surface);
+}
+[role="button"]:focus-visible {
+  outline: 2px solid var(--remain-text);
+  outline-offset: 3px;
+}

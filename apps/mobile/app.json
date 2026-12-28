@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Remain Spike",
+    "slug": "remain-spike",
+    "version": "0.0.1",
+    "ios": {
+      "bundleIdentifier": "com.remain.spike"
+    },
+    "android": {
+      "package": "com.remain.spike",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "plugins": ["expo-sqlite"],
+    "userInterfaceStyle": "automatic"
+  }
+}

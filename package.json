@@ -1,0 +1,36 @@
+{
+  "name": "remain-spike",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "turbo run test",
+    "web": "pnpm --filter @remain/web dev",
+    "build:web": "turbo run build --filter=@remain/web",
+    "mobile": "pnpm --filter @remain/mobile start",
+    "typecheck": "tsc --noEmit && tsc -p apps/mobile/tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "5.30.9",
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "15.5.29",
+    "@types/node": "^24.19.5",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "jiti": "2.7.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.14",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "8.75.0"
+  },
+  "packageManager": "pnpm@12.3.4"
+}

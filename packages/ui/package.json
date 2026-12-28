@@ -1,0 +1,16 @@
+{
+  "name": "@remain/ui",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.tsx",
+  "exports": {
+    ".": "./index.tsx",
+    "./arm-figure": "./arm-figure.tsx"
+  },
+  "peerDependencies": {
+    "@emotion/native": "*",
+    "@emotion/react": "*",
+    "react": "*",
+    "react-native": "*"
+  }
+}

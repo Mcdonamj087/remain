@@ -1,0 +1,30 @@
+{
+  "name": "@remain/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "export": "expo export --platform ios --platform android",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "test": "node --test validation/*.test.mts"
+  },
+  "dependencies": {
+    "@emotion/native": "^11.11.0",
+    "@emotion/react": "^11.14.0",
+    "@remain/data": "workspace:*",
+    "@remain/domain": "workspace:*",
+    "@remain/ui": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "expo": "~54.0.33",
+    "expo-sqlite": "~16.0.10",
+    "expo-status-bar": "~3.0.9",
+    "expo-system-ui": "~6.0.9",
+    "react": "19.1.0",
+    "react-native": "0.81.5"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.10"
+  }
+}
