@@ -56,6 +56,20 @@ Developer Mode allows locally built apps to run. Certificate trust verifies the 
 
 ## Repeat testing and troubleshooting
 
+### Remain Spike opens with errors after pressing ⌘R
+
+The shared Xcode scheme defaults to **Debug**. Pressing ⌘R in Debug replaces the standalone app on the phone with a build that needs a reachable Metro server. If you see a missing bundle or development server error, choose **Product → Scheme → Edit Scheme… → Run → Info → Release** and press **⌘R** again. After the app opens, stop Xcode with **⌘.** and reopen Remain Spike from the Home Screen. Switching the scheme back to Debug only affects the next run.
+
+If errors persist, capture the first error message and the action that triggered it. Leave the app installed to preserve its data.
+
+### Expo Go says the project is incompatible
+
+Remain currently uses Expo SDK 54. Expo Go for SDK 58 cannot run this project. On a physical iPhone, open **Remain Spike** from the Home Screen. If it is missing, expired or needs updated code, follow [Install a standalone Release build](#install-a-standalone-release-build). The installed build contains the code from its last Xcode build. Scanning a Metro QR code in Expo Go opens a different runtime. [Expo SDK compatibility](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/)
+
+If Metro reports a missing `assets/images` directory, capture the exact requested asset URL if it happens again. The current app configuration and iOS bundle have no reference to this path. Creating an empty directory cannot resolve an SDK mismatch.
+
+### Testing without Metro
+
 Metro is the development server that can deliver the app’s JavaScript from your Mac to your phone during development. The Release build includes that code on the phone. For the offline test, leave your Mac disconnected and use the app on your phone.
 
 - **Offline check** — After the first successful launch, swipe up from the bottom, pause and swipe the app card away. Disconnect your iPhone from the Mac. Enable Airplane Mode, turn off Wi-Fi and reopen **Remain Spike**. Tap **New routine**, then **Back to routines**. Confirm the list returns without a connection error or a prompt to connect to your Mac. Restore your previous network settings.
