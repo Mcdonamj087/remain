@@ -2,6 +2,8 @@
 
 Use this guide to install **Remain Spike** from your Mac and test it away from the development server. If the app is already installed and shows **Untrusted Developer**, jump to [Trust your developer account](#trust-your-developer-account).
 
+For live updates while editing, follow [Live mobile development](MOBILE_DEVELOPMENT.md).
+
 ## Test with sample routines
 
 Open the workspace, select **RemainQA** and your iPhone, then press **Command-R**. On Routines tap **Developer menu → Load sample routines**. Keep the QA configuration for offline use. Switch to normal data in the menu when finished. To test without developer controls, use RemainSpike with Release. See the [developer menu checklist](../tasks/mobile/tooling/QA01-developer-menu.md).

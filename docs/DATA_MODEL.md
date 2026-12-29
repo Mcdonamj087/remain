@@ -53,3 +53,7 @@ Schema creation, catalog validation, upserts, retirement and version changes sha
 ## QA sample isolation
 
 QA tools open t03-sample.db for fixture writes and store only the selected mode in Expo SQLite key-value storage under training.qa.sample. Normal data remains in remain-spike.db. Loading fills missing IDs. Reset and clear replace or remove sample routines only. Legacy simulation recreates version 1 in the sample file and runs normal migrations. Review the fixture schema guard when adding tables or changing the database version.
+
+## Exercise selection (T04)
+
+Search, pending selections and confirmed preview entries are in-memory UI state. The picker reads active catalog rows in bundle order. Confirm appends in tap order, including exercises added in a previous visit. Cancel drops only pending picks. Starting another New routine or restarting the app gives an empty preview. No draft or session rows are written. Preview keys are temporary and must never serve as persistent exercise IDs.

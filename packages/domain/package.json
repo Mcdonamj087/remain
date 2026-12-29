@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./picker": "./picker.ts",
     ".": "./index.ts",
     "./catalog": "./catalog.ts",
     "./starter": "./starter.ts"

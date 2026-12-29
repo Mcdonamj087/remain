@@ -25,7 +25,10 @@ class MainActivity : ReactActivity() {
       val safe = insets.getInsets(
         WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
       )
-      view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
+      // Edge-to-edge windows report the keyboard separately from the navigation bar.
+      // Both start at the bottom edge, so use the larger inset to avoid counting it twice.
+      val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+      view.setPadding(safe.left, safe.top, safe.right, maxOf(safe.bottom, keyboard.bottom))
       insets
     }
     ViewCompat.requestApplyInsets(content)

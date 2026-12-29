@@ -14,6 +14,8 @@ import {
 } from "react-native"
 import { Button, Card, ThemeProvider, useTokens, space, fontSize } from "@remain/ui"
 
+import { ExercisePicker } from "@/ExercisePicker"
+import type { Exercise } from "@remain/domain/catalog"
 import { useTrainingStorage } from "@/useTrainingStorage"
 import { routineTitle, type Routine } from "@remain/domain"
 
@@ -137,8 +139,10 @@ export function TrainingScreen(props: React.ComponentProps<typeof TrainingConten
 
 function TrainingContent({
   openDatabase,
+  beforePickerLoad,
   tools
 }: {
+  beforePickerLoad?: () => Promise<void>
   tools?: (
     storage:
       | Extract<
@@ -154,85 +158,123 @@ function TrainingContent({
   const scheme = useColorScheme()
   const { fontScale } = useWindowDimensions()
   const [route, setRoute] = useState<TrainingRoute>("routines")
+  const [picking, setPicking] = useState(false)
+  const [draft, setDraft] = useState<{ key: number; exercise: Exercise }[]>([])
   const building = route === "newRoutine"
   useEffect(() => {
     if (!building) return
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      setRoute("routines")
+      if (picking) setPicking(false)
+      else setRoute("routines")
       return true
     })
     return () => subscription.remove()
-  }, [building])
+  }, [building, picking])
   const storage = state.status === "ready" ? state.storage : null
   return (
     <Screen style={{ backgroundColor: colors.surface }}>
       <StatusBar barStyle={scheme === "dark" ? "light-content" : "dark-content"} />
-      <ScrollView
-        key={route}
-        keyboardShouldPersistTaps="handled"
-        automaticallyAdjustKeyboardInsets
-      >
-        {/* Refresh native text measurements when Dynamic Type changes in place. */}
-        <Content key={fontScale}>
-          {building ? (
-            <Button title="Back to routines" onPress={() => setRoute("routines")} />
-          ) : (
-            <Detail>{openDatabase ? "Training · Sample data" : "Training"}</Detail>
-          )}
-          {!building && tools?.(storage)}
-          <TitleRow>
-            <Heading
-              style={{ color: colors.text }}
-              accessibilityRole="header"
-              dynamicTypeRamp="largeTitle"
-            >
-              {building ? "New routine" : "Routines"}
-            </Heading>
-            {!building && storage && (
-              <Button title="New routine" onPress={() => setRoute("newRoutine")} />
+      {/* Stay inside the activity window so Android applies the same safe insets on both screens. */}
+      {picking && storage ? (
+        <ExercisePicker
+          listExercises={storage.listExercises}
+          beforeLoad={beforePickerLoad}
+          onCancel={() => setPicking(false)}
+          onConfirm={(selection) => {
+            // A movement can be added again on a later visit. Each preview entry needs its own key.
+            setDraft([
+              ...draft,
+              ...selection.map((exercise, offset) => ({
+                key: draft.length + offset,
+                exercise
+              }))
+            ])
+            setPicking(false)
+          }}
+        />
+      ) : (
+        <ScrollView
+          key={route}
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
+        >
+          {/* Refresh native text measurements when Dynamic Type changes in place. */}
+          <Content key={fontScale}>
+            {building ? (
+              <Button title="Back to routines" onPress={() => setRoute("routines")} />
+            ) : (
+              <Detail>{openDatabase ? "Training · Sample data" : "Training"}</Detail>
             )}
-          </TitleRow>
-          {state.status === "loading" ? (
-            <Detail>Opening local library…</Detail>
-          ) : state.status === "error" ? (
-            <Card>
-              <Subtitle accessibilityRole="alert">
-                {state.newer
-                  ? "Update Remain to open this newer database."
-                  : "Couldn’t open local storage."}
-              </Subtitle>
-              {!state.newer && <Button title="Try again" onPress={retry} />}
-            </Card>
-          ) : building ? (
-            <Card>
-              <Subtitle accessibilityRole="header">Session order</Subtitle>
-              <Detail>
-                {state.storage.catalog.length} exercises available offline
-              </Detail>
-            </Card>
-          ) : (
-            <>
-              <Subtitle accessibilityRole="header">Saved routines</Subtitle>
-              {state.storage.items.length ? (
-                state.storage.items.map((item) => (
-                  <SavedPlan
-                    key={item.id}
-                    item={item}
-                    onRename={(value) => rename(item.id, value)}
-                  />
-                ))
-              ) : (
-                <Card>
-                  <Subtitle>No routines yet</Subtitle>
-                  <Detail>
-                    Choose New routine to begin planning your first workout.
-                  </Detail>
-                </Card>
+            {!building && tools?.(storage)}
+            <TitleRow>
+              <Heading
+                style={{ color: colors.text }}
+                accessibilityRole="header"
+                dynamicTypeRamp="largeTitle"
+              >
+                {building ? "New routine" : "Routines"}
+              </Heading>
+              {!building && storage && (
+                <Button
+                  title="New routine"
+                  onPress={() => {
+                    setDraft([])
+                    setRoute("newRoutine")
+                  }}
+                />
               )}
-            </>
-          )}
-        </Content>
-      </ScrollView>
+            </TitleRow>
+            {state.status === "loading" ? (
+              <Detail>Opening local library…</Detail>
+            ) : state.status === "error" ? (
+              <Card>
+                <Subtitle accessibilityRole="alert">
+                  {state.newer
+                    ? "Update Remain to open this newer database."
+                    : "Couldn’t open local storage."}
+                </Subtitle>
+                {!state.newer && <Button title="Try again" onPress={retry} />}
+              </Card>
+            ) : building ? (
+              <Card>
+                <Subtitle accessibilityRole="header">Session order</Subtitle>
+                <Detail>
+                  {state.storage.catalog.length} exercises available offline
+                </Detail>
+                {draft.map(({ key, exercise }, index) => (
+                  <Subtitle key={key}>
+                    {index + 1}. {exercise.name}
+                  </Subtitle>
+                ))}
+                <Button title="Add exercises" onPress={() => setPicking(true)} />
+                <Detail>
+                  Preview only. This list won’t be saved when you leave New routine.
+                </Detail>
+              </Card>
+            ) : (
+              <>
+                <Subtitle accessibilityRole="header">Saved routines</Subtitle>
+                {state.storage.items.length ? (
+                  state.storage.items.map((item) => (
+                    <SavedPlan
+                      key={item.id}
+                      item={item}
+                      onRename={(value) => rename(item.id, value)}
+                    />
+                  ))
+                ) : (
+                  <Card>
+                    <Subtitle>No routines yet</Subtitle>
+                    <Detail>
+                      Choose New routine to begin planning your first workout.
+                    </Detail>
+                  </Card>
+                )}
+              </>
+            )}
+          </Content>
+        </ScrollView>
+      )}
     </Screen>
   )
 }

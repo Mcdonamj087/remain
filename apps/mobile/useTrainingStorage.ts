@@ -24,7 +24,7 @@ async function openStorage(openDatabase: typeof openDefaultDatabase) {
     const schema = (
       await db.getFirstAsync<{ user_version: number }>("PRAGMA user_version")
     )?.user_version
-    return { db, routines, items, catalog, schema }
+    return { db, routines, items, catalog, schema, listExercises: exercises.list }
   } catch (error) {
     await db.closeAsync()
     throw error
