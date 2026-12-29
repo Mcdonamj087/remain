@@ -80,6 +80,16 @@ Web theme colors are now CSS custom properties selected by `prefers-color-scheme
 
 ## Training entry (T01)
 
-The Expo entry registers Training with two typed screen states, Routines and New routine. Android Back returns to the list and delegates to Android at the root. The app uses an iOS safe-area container and Android window insets at the activity root. Keep the native launch backgrounds and shared training palette dark in both appearance modes. Use the system typeface until brand fonts are cleared.
+The Expo entry registers Training with two typed screen states, Routines and New routine. Android Back returns to the list and delegates to Android at the root. The app uses an iOS safe-area container and Android window insets at the activity root. Native launch backgrounds and the shared theme follow system appearance. UI01 supersedes the original dark-only T01 launch check. The web server emits CSS variables for both modes from packages/ui/tokens.ts so the browser resolves colors before hydration. Use the system typeface until brand fonts are cleared.
 
 The training shell reuses the shared theme provider, card and button. Screens own their heading hierarchy and use scrolling and wrapping to accommodate larger text. The spike remains available through apps/mobile/validation/spike.ts for validation builds. The product shell performs no database reads or writes in T01. See the [task queue](../tasks/README.md) for persistence and builder work.
+
+## Training storage (T03)
+
+The mobile Training entry opens the existing remain-spike.db on launch. The storage hook owns its connection, runs the upgrade before presenting plans and closes the connection on failure or unmount. Drizzle reads active exercises in bundle order and routines by their existing IDs. Renames use the domain validation and save operation. The count on New routine comes from local rows. No network service or telemetry is involved.
+
+An interrupted install rolls back. Try again reopens the database and repeats the transaction from the last committed state. A newer schema or catalog requires a compatible app update. Never clear the database to recover. Proposed events are training_storage_ready and training_storage_retry without routine content or identifiers.
+
+## Internal developer menu (QA01)
+
+Debug uses Metro’s development flag. RemainQA runs the QA configuration with a dedicated bundled entry and existing app identifier for offline device testing. Both shared schemes archive Release. Production exports must omit the menu, fixture names and sample database path. Verify this after changes to entry points or Metro. Android internal offline builds can use ENTRY_FILE=validation/qa-entry.ts with test signing. Never distribute a test build.

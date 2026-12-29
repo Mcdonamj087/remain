@@ -1,3 +1,4 @@
+import { palettes } from "@remain/ui/tokens"
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
@@ -22,16 +23,15 @@ test("server response includes the layout rules and both system palettes before 
     )
   assert.match(html, /var\(--remain-surface\)/)
   assert.match(html, /var\(--remain-text\)/)
-  const stylesheets = [...html.matchAll(/<link[^>]+href="([^"]+\.css[^" ]*)"/g)]
-  assert.ok(stylesheets.length, "Server HTML must reference a theme stylesheet")
-  const css = (
-    await Promise.all(
-      stylesheets.map(async (match) =>
-        (await fetch(new URL(match[1].replaceAll("&amp;", "&"), base))).text()
-      )
-    )
-  ).join("\n")
-  assert.match(css, /prefers-color-scheme\s*:\s*dark/)
-  assert.match(css, /--remain-surface\s*:\s*#f8f6ef/i)
-  assert.match(css, /--remain-surface\s*:\s*#18231e/i)
+  const css = styles.join("\n")
+  const [light, dark] = css.split("@media (prefers-color-scheme: dark)")
+  assert.ok(dark)
+  for (const [mode, rules] of [
+    ["light", light],
+    ["dark", dark]
+  ] as const) {
+    for (const [role, value] of Object.entries(palettes[mode])) {
+      assert.ok(rules.includes(`--remain-${role}:${value};`), `Missing ${mode} ${role}`)
+    }
+  }
 })

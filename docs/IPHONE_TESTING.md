@@ -2,6 +2,10 @@
 
 Use this guide to install **Remain Spike** from your Mac and test it away from the development server. If the app is already installed and shows **Untrusted Developer**, jump to [Trust your developer account](#trust-your-developer-account).
 
+## Test with sample routines
+
+Open the workspace, select **RemainQA** and your iPhone, then press **Command-R**. On Routines tap **Developer menu → Load sample routines**. Keep the QA configuration for offline use. Switch to normal data in the menu when finished. To test without developer controls, use RemainSpike with Release. See the [developer menu checklist](../tasks/mobile/tooling/QA01-developer-menu.md).
+
 ## Screen areas to check
 
 - **Dynamic Island** — The black pill-shaped area at the top center of the iPhone 15 Pro screen. It can expand to show activities such as a running timer.
@@ -20,6 +24,15 @@ The background can extend behind both areas. Check that headings and controls st
 
 3. In the Xcode toolbar, select the **RemainSpike** scheme and your physical iPhone as the run destination. If it is missing, check **Window → Devices and Simulators** and wait for pairing to finish.
 4. If Xcode requests Developer Mode, open **Settings → Privacy & Security → Developer Mode** on the phone. Enable it, restart and confirm when prompted. This setting may appear only after pairing. [Apple Developer Mode guide](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device/)
+
+## iPhone missing from the destination list
+
+If both schemes only show **Any iOS Device**, check the connection first. That entry is a generic build destination.
+
+1. Unlock the Mac and iPhone. Connect the phone directly to the Mac with a USB-C data cable. Approve **Allow accessory to connect** on the Mac and **Trust This Computer** on the phone if prompted.
+2. Look in **Finder → Locations**. If the phone is missing, try another USB port and a known data cable. Charging alone does not confirm a data connection.
+3. Open **Xcode → Window → Devices and Simulators → Devices**. Select the phone and wait for pairing or preparation to finish. If a warning remains, record its exact text without device identifiers.
+4. Return to the workspace and select **RemainQA** and the named iPhone in the toolbar. Leave signing settings unchanged.
 
 ## Configure signing
 

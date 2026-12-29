@@ -14,6 +14,19 @@ Build for continuity, not compliance. Never imply that missed days erase progres
 - Use only free assets/services initially; document license/source for every external asset.
 - Treat exercise instructions and animations as educational content, not medical advice. Flag uncertain form claims for expert review.
 
+## UI organization and design tokens
+
+- Keep each shared component in its own file in packages/ui. Use the package entry point for exports and keep theme selection and token definitions separate.
+- Keep tokens app-wide. Use semantic color roles from the shared theme across every feature. Figma Foundations defines dark mode. Light counterparts are provisional until reviewed. Keep both palettes complete and follow system appearance on mobile and web.
+- Inspect the relevant Figma frames and component variables. Reuse shared tokens for colors, typography, corner radii, padding, margins, gaps and sizes where applicable. Match the design role as well as the number.
+- When Figma uses an unbound value, flag the layer, property and value in the task or PR. Suggest an existing variable or a new one if the value is reusable. Preserve intentional exceptions and distinguish unverified values from confirmed gaps. Do not change Figma without a request.
+
+## Comments for human reviewers
+
+- Explain non-obvious choices, constraints and failure cases close to the code. Prefer a short explanation of why over a narration of the syntax. Keep comments current when behavior changes.
+- Annotate SQLite schemas and Drizzle mappings with the purpose of each table and any surprising relationships, constraints, conversions or migration behavior. Help a reviewer learning SQL and Drizzle connect the query to its effect on stored data.
+- Give the same care to React and React Native concepts such as effect cleanup, state preservation, platform differences and accessibility. Skip comments where names and types already explain the intent.
+
 ## Definition of done
 
 A feature is done when it has: an empty/loading/error state where applicable; accessible labels and touch targets; offline behavior considered; analytics/event naming proposed (not necessarily wired); tests at the appropriate layer; and acceptance criteria checked against `docs/PRODUCT.md`.

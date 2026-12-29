@@ -241,6 +241,9 @@ importers:
 
   packages/data:
     dependencies:
+      '@remain/domain':
+        specifier: workspace:*
+        version: link:../domain
       drizzle-orm:
         specifier: '*'
         version: 0.45.4(expo-sqlite@16.0.10(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(react@19.1.0))

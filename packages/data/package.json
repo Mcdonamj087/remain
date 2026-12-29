@@ -8,6 +8,9 @@
     ".": "./index.ts",
     "./migrations": "./migrations.ts"
   },
+  "dependencies": {
+    "@remain/domain": "workspace:*"
+  },
   "peerDependencies": {
     "drizzle-orm": "*",
     "expo-sqlite": "*"
