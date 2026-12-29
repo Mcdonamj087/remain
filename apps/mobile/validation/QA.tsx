@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useCallback, useRef, useState } from "react"
 import { Alert } from "react-native"
 import { openDatabaseAsync } from "expo-sqlite"
 import Storage from "expo-sqlite/kv-store"
@@ -22,6 +22,13 @@ export default function QA() {
   const [revision, setRevision] = useState(0)
   const [expanded, setExpanded] = useState(false)
   const [busy, setBusy] = useState(false)
+  const failNextRead = useRef(false)
+  const beforePickerLoad = useCallback(async () => {
+    if (!failNextRead.current) return
+    failNextRead.current = false
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    throw new Error("Simulated local read failure")
+  }, [])
   const running = useRef(false)
 
   async function apply(action: Action | "normal" | "sample") {
@@ -67,6 +74,7 @@ export default function QA() {
   return (
     <TrainingScreen
       key={revision}
+      beforePickerLoad={beforePickerLoad}
       openDatabase={sample ? openSample : undefined}
       tools={(storage) => (
         <Card>
@@ -83,6 +91,17 @@ export default function QA() {
                   ? `Schema ${storage.schema} · ${storage.items.length} routines · ${storage.catalog.length} active exercises`
                   : "Storage unavailable"}
               </Label>
+              <Button
+                title="Fail next library read"
+                onPress={() => {
+                  failNextRead.current = true
+                  setExpanded(false)
+                  Alert.alert(
+                    "Next library read will fail",
+                    "Open New routine, then Add exercises. Try again will read the real library."
+                  )
+                }}
+              />
               <Button
                 title="Load sample routines"
                 disabled={busy}

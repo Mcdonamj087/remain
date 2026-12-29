@@ -126,7 +126,7 @@ overrides:
   minimatch@>=7: 11.0.10
 
 patchedDependencies:
-  '@expo/cli@54.0.28': 51aca221694d8155501596e9e340696836a88348cd71ec81dcdd83f9999fc8ca
+  '@expo/cli@54.0.28': 613c8f455b4cc0fef8eb0a2d8878440f7fc75a8b51a20ab7fcf09d852473f8fe
 
 importers:
 
@@ -4668,7 +4668,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@expo/cli@54.0.28(patch_hash=51aca221694d8155501596e9e340696836a88348cd71ec81dcdd83f9999fc8ca)(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)':
+  '@expo/cli@54.0.28(patch_hash=613c8f455b4cc0fef8eb0a2d8878440f7fc75a8b51a20ab7fcf09d852473f8fe)(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)':
     dependencies:
       '@0no-co/graphql.web': 1.3.4
       '@expo/code-signing-certificates': 0.0.6
@@ -4744,7 +4744,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@expo/cli@54.0.28(patch_hash=51aca221694d8155501596e9e340696836a88348cd71ec81dcdd83f9999fc8ca)(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)':
+  '@expo/cli@54.0.28(patch_hash=613c8f455b4cc0fef8eb0a2d8878440f7fc75a8b51a20ab7fcf09d852473f8fe)(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)':
     dependencies:
       '@0no-co/graphql.web': 1.3.4
       '@expo/code-signing-certificates': 0.0.6
@@ -6550,7 +6550,7 @@ snapshots:
   expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3):
     dependencies:
       '@babel/runtime': 7.29.19
-      '@expo/cli': 54.0.28(patch_hash=51aca221694d8155501596e9e340696836a88348cd71ec81dcdd83f9999fc8ca)(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
+      '@expo/cli': 54.0.28(patch_hash=613c8f455b4cc0fef8eb0a2d8878440f7fc75a8b51a20ab7fcf09d852473f8fe)(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
       '@expo/config': 12.0.14(supports-color@8.1.1)
       '@expo/config-plugins': 54.0.6(supports-color@8.1.1)
       '@expo/devtools': 0.1.8(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.1.17)(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)
@@ -6584,7 +6584,7 @@ snapshots:
   expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3):
     dependencies:
       '@babel/runtime': 7.29.19
-      '@expo/cli': 54.0.28(patch_hash=51aca221694d8155501596e9e340696836a88348cd71ec81dcdd83f9999fc8ca)(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
+      '@expo/cli': 54.0.28(patch_hash=613c8f455b4cc0fef8eb0a2d8878440f7fc75a8b51a20ab7fcf09d852473f8fe)(expo@54.0.38(@babel/core@7.29.19(supports-color@8.1.1))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
       '@expo/config': 12.0.14(supports-color@8.1.1)
       '@expo/config-plugins': 54.0.6(supports-color@8.1.1)
       '@expo/devtools': 0.1.8(react-native@0.81.5(@babel/core@7.29.19(supports-color@8.1.1))(react@19.1.0)(supports-color@8.1.1))(react@19.1.0)

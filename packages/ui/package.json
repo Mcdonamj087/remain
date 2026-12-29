@@ -4,6 +4,7 @@
   "private": true,
   "main": "index.tsx",
   "exports": {
+    "./search-field": "./search-field.tsx",
     ".": "./index.tsx",
     "./arm-figure": "./arm-figure.tsx",
     "./theme": "./theme.tsx",

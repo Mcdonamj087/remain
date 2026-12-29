@@ -26,3 +26,86 @@ index 3b13756da35effb57a4364a176dbb59d8211ee3a..b98bc9c3d876556b6c30c7655277e10e
      return hash.digest('hex');
  }
  
+diff --git a/build/src/start/server/metro/waitForMetroToObserveTypeScriptFile.js b/build/src/start/server/metro/waitForMetroToObserveTypeScriptFile.js
+--- a/build/src/start/server/metro/waitForMetroToObserveTypeScriptFile.js
++++ b/build/src/start/server/metro/waitForMetroToObserveTypeScriptFile.js
+@@ -32,10 +32,23 @@
+     };
+ }
+ const debug = require('debug')('expo:start:server:metro:waitForTypescript');
++// Metro 0.83.8 groups changes by operation with paths relative to rootDir.
++function getEvents({ eventsQueue, changes, rootDir }) {
++    if (eventsQueue) return eventsQueue;
++    const events = [];
++    for (const [type, files] of [["add", changes.addedFiles], ["change", changes.modifiedFiles], ["delete", changes.removedFiles]]) {
++        for (const [path, metadata] of files) {
++            events.push({ type, filePath: _path().default.join(rootDir, path), metadata });
++        }
++    }
++    return events;
++}
++exports.getEvents = getEvents;
+ function waitForMetroToObserveTypeScriptFile(projectRoot, runner, callback) {
+     const watcher = runner.metro.getBundler().getBundler().getWatcher();
+     const tsconfigPath = _path().default.join(projectRoot, 'tsconfig.json');
+-    const listener = ({ eventsQueue })=>{
++    const listener = (change)=>{
++        const eventsQueue = getEvents(change);
+         for (const event of eventsQueue){
+             var _event_metadata;
+             if (event.type === 'add' && ((_event_metadata = event.metadata) == null ? void 0 : _event_metadata.type) !== 'd' && // We need to ignore node_modules because Metro will add all of the files in node_modules to the watcher.
+@@ -63,7 +76,8 @@
+ }
+ function observeFileChanges(runner, files, callback) {
+     const watcher = runner.metro.getBundler().getBundler().getWatcher();
+-    const listener = ({ eventsQueue })=>{
++    const listener = (change)=>{
++        const eventsQueue = getEvents(change);
+         for (const event of eventsQueue){
+             var // event.type === 'add' &&
+             _event_metadata;
+@@ -89,7 +103,8 @@
+ }
+ function observeAnyFileChanges(runner, callback) {
+     const watcher = runner.metro.getBundler().getBundler().getWatcher();
+-    const listener = ({ eventsQueue })=>{
++    const listener = (change)=>{
++        const eventsQueue = getEvents(change);
+         callback(eventsQueue);
+     };
+     watcher.addListener('change', listener);
+diff --git a/build/src/start/server/metro/metroWatchTypeScriptFiles.js b/build/src/start/server/metro/metroWatchTypeScriptFiles.js
+--- a/build/src/start/server/metro/metroWatchTypeScriptFiles.js
++++ b/build/src/start/server/metro/metroWatchTypeScriptFiles.js
+@@ -28,7 +28,8 @@
+ ] }) {
+     const watcher = metro.getBundler().getBundler().getWatcher();
+     const tsconfigPath = _path().default.join(projectRoot, 'tsconfig.json');
+-    const listener = ({ eventsQueue })=>{
++    const listener = (change)=>{
++        const eventsQueue = require("./waitForMetroToObserveTypeScriptFile").getEvents(change);
+         for (const event of eventsQueue){
+             var _event_metadata;
+             if (eventTypes.includes(event.type) && ((_event_metadata = event.metadata) == null ? void 0 : _event_metadata.type) !== 'd' && // We need to ignore node_modules because Metro will add all of the files in node_modules to the watcher.
+diff --git a/build/src/start/server/metro/MetroBundlerDevServer.js b/build/src/start/server/metro/MetroBundlerDevServer.js
+--- a/build/src/start/server/metro/MetroBundlerDevServer.js
++++ b/build/src/start/server/metro/MetroBundlerDevServer.js
+@@ -750,6 +750,7 @@
+         };
+         this.instanceMetroOptions = instanceMetroOptions;
+         const parsedOptions = {
++            host: options.location?.hostType === "localhost" ? "127.0.0.1" : undefined,
+             port: options.port,
+             maxWorkers: options.maxWorkers,
+             resetCache: options.resetDevServer
+diff --git a/build/src/start/server/metro/instantiateMetro.js b/build/src/start/server/metro/instantiateMetro.js
+--- a/build/src/start/server/metro/instantiateMetro.js
++++ b/build/src/start/server/metro/instantiateMetro.js
+@@ -280,6 +280,7 @@
+         resetAtlasFile: isExporting
+     });
+     const { server, hmrServer, metro } = await (0, _runServerfork.runServer)(metroBundler, metroConfig, {
++        host: options.host,
+         websocketEndpoints,
+         watch: !isExporting && isWatchEnabled()
+     }, {

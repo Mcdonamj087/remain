@@ -9,6 +9,7 @@
     "test": "turbo run test",
     "web": "pnpm --filter @remain/web dev",
     "build:web": "turbo run build --filter=@remain/web",
+    "mobile:dev": "pnpm --filter @remain/mobile start --localhost",
     "mobile": "pnpm --filter @remain/mobile start",
     "typecheck": "tsc --noEmit && tsc -p apps/mobile/tsconfig.json && tsc -p apps/web/tsconfig.json",
     "lint": "eslint . --max-warnings 0",

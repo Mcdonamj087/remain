@@ -93,3 +93,9 @@ An interrupted install rolls back. Try again reopens the database and repeats th
 ## Internal developer menu (QA01)
 
 Debug uses Metro’s development flag. RemainQA runs the QA configuration with a dedicated bundled entry and existing app identifier for offline device testing. Both shared schemes archive Release. Production exports must omit the menu, fixture names and sample database path. Verify this after changes to entry points or Metro. Android internal offline builds can use ENTRY_FILE=validation/qa-entry.ts with test signing. Never distribute a test build.
+
+## Exercise picker (T04)
+
+New routine requests active exercises from the local repository each time the picker opens or retries. The domain package normalizes names and aliases and toggles selections by permanent ID. The picker owns the query and pending selection. The parent owns the confirmed session order, which survives picker cancellation. Android applies the larger of the keyboard and system bar insets at the activity root. iOS uses the safe area and keyboard avoidance.
+
+The internal QA entry can delay and fail one picker read without writing to SQLite. The production entry excludes this control. Proposed local events are training_picker_opened, training_picker_confirmed and training_picker_retried. No queries or identifiers are logged and no telemetry is sent.

@@ -42,8 +42,15 @@ const light: Palette = {
 export const palettes = { dark, light }
 
 export const space = { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20 } as const
-export const radius = { 12: 12, 24: 24 } as const
-export const fontSize = { body: 16, sectionTitle: 18, displayCompact: 47 } as const
+export const radius = { 12: 12, 14: 14, 24: 24 } as const
+export const fontSize = {
+  small: 12,
+  label: 14,
+  body: 16,
+  sectionTitle: 18,
+  cardTitle: 32,
+  displayCompact: 47
+} as const
 export const layout = {
   // Figma 42:243 uses a literal 14px gap. Propose space/14 in Foundations.
   card: { borderRadius: radius[24], padding: space[16], gap: 14 },
