@@ -2,6 +2,8 @@
 
 ## Confirmed
 
+T03 uses the existing internal `@remain/domain` workspace package from `@remain/data` for exercise types, catalog checks and the starter revision. Project-owned source, no external license or service cost, supported by Node and Expo on iOS and Android. Reusing the contract avoids duplicating validation in storage. No external package changes.
+
 | Topic | Direction |
 | --- | --- |
 | Name | Remain |

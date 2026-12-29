@@ -14,6 +14,7 @@ In VS Code open the Markdown file as text. Change each passing `- [ ]` to `- [x]
 
 - [T01 · Mobile shell](mobile/foundation/T01-mobile-shell.md) — foundation
 - [T02 · Starter catalog](mobile/library/T02-starter-catalog.md) — library
+- [QA01 · Developer menu](mobile/tooling/QA01-developer-menu.md) — testing
 - [T03 · Local storage](mobile/data/T03-local-storage.md) — data
 - [T04 · Exercise picker](mobile/library/T04-exercise-picker.md) — library
 - [T05 · List and builder](mobile/routines/T05-list-and-builder.md) — routines
@@ -28,3 +29,7 @@ In VS Code open the Markdown file as text. Change each passing `- [ ]` to `- [x]
 - [T14 · Group playback](mobile/blocks/T14-group-playback.md) — blocks
 - [T15 · Movement detail](mobile/library/T15-movement-detail.md) — library
 - [T16 · Device and distribution](mobile/release/T16-device-and-distribution.md) — release
+
+## Shared UI
+
+- [UI01 · Components and shared themes](shared/ui/UI01-components-and-tokens.md)

@@ -5,7 +5,12 @@
   "main": "index.tsx",
   "exports": {
     ".": "./index.tsx",
-    "./arm-figure": "./arm-figure.tsx"
+    "./arm-figure": "./arm-figure.tsx",
+    "./theme": "./theme.tsx",
+    "./tokens": "./tokens.ts",
+    "./card": "./card.tsx",
+    "./button": "./button.tsx",
+    "./label": "./label.tsx"
   },
   "peerDependencies": {
     "@emotion/native": "*",

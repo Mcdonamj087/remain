@@ -41,3 +41,15 @@ Android emulator validation used a separate test database: a seeded unversioned 
 ## Training catalog v1 (T02)
 
 The [catalog contract](../packages/domain/catalog.ts) distinguishes a permanent movement UUID from its editable name and search aliases. Equipment options are alternatives. A catalog revision covers the entire starter set. Empty media keys, null guidance and null review indicate internal drafts. Review applies to the exact content revision and must be cleared when guidance changes. Record provenance separately for each media key. Personal targets, units and completed sets belong to routine entries and session logs. T02 introduces no database migration.
+
+## Training storage v2 (T03)
+
+SQLite user_version 2 keeps the original routines table and all IDs and names. Each legacy row represents a plan with zero exercises until builder work adds entries. No user records are seeded.
+
+The exercises table stores a permanent text ID, a JSON copy of the validated exercise, its zero-based position and an active flag. Only active records appear in the library. Direct ID lookup includes retired exercises. The single catalog_revision row records the installed bundle version independently of the database schema. Bump that revision for content changes.
+
+Schema creation, catalog validation, upserts, retirement and version changes share one transaction. A repeat launch with the same revision skips catalog writes. Newer versions are refused before content changes. Rollback preserves prior rows but is not an export or backup. Future session snapshots must store historical content independently of mutable exercise details.
+
+## QA sample isolation
+
+QA tools open t03-sample.db for fixture writes and store only the selected mode in Expo SQLite key-value storage under training.qa.sample. Normal data remains in remain-spike.db. Loading fills missing IDs. Reset and clear replace or remove sample routines only. Legacy simulation recreates version 1 in the sample file and runs normal migrations. Review the fixture schema guard when adding tables or changing the database version.
